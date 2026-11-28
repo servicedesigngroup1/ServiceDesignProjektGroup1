@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xamine – Login</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { sun:'#FFE01B', gold:'#FFC300', tang:'#F0903A', ink:'#2B2B2B', paper:'#FFFBEA' },
+    fontFamily: { display:['Oswald','Arial Narrow','sans-serif'], sans:['Inter','system-ui','sans-serif'] }
+  } } }
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js"></script>
+<style>
+  /* Farbverlauf wie im Xamine-Logo: Gelb -> Gold -> Orange */
+  .brand-grad { background: linear-gradient(90deg,#FFE81F 0%,#FFC300 55%,#F0903A 100%); }
+  :focus-visible { outline: 3px solid #2B2B2B; outline-offset: 3px; border-radius: 10px; }
+  .on-dark:focus-visible { outline-color: #FFE01B; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body class="min-h-screen flex flex-col bg-paper font-sans text-ink antialiased">
+<header class="brand-grad shadow-sm">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+    <a href="index.html" class="flex items-center gap-3" aria-label="Xamine Startseite">
+      <img src="xamine.png" alt="Xamine Logo" class="h-12 w-12 rounded-xl ring-2 ring-ink/15 shadow">
+      <span class="font-display text-2xl font-bold tracking-wide">Xamine</span>
+    </a>
+    <div class="flex items-center gap-3">
+      
+      <a href="hilfe.html" class="on-dark flex items-center gap-2 bg-ink text-sun rounded-full px-5 h-11 font-bold hover:bg-black transition">
+        <i class="fa-solid fa-heart"></i> Hilfe
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="flex-1 grid place-items-center px-4 py-12">
+  <div class="w-full max-w-md">
+    <div class="text-center mb-8">
+      <img src="xamine.png" alt="" class="h-24 w-24 mx-auto rounded-2xl shadow-lg mb-5">
+      <h1 class="font-display font-bold text-4xl sm:text-5xl leading-none">Willkommen!</h1>
+      <p class="mt-3 text-lg text-ink/80">Deine Social-Media-Daten, verständlich analysiert.</p>
+    </div>
+    <form id="login" class="bg-white rounded-3xl border-2 border-ink shadow-[6px_6px_0_#2B2B2B] p-7 space-y-5">
+      <div>
+        <label for="user" class="block font-semibold mb-2">Benutzername</label>
+        <input id="user" type="text" autocomplete="username" placeholder="z. B. lena.huber" class="w-full h-12 px-4 text-base rounded-xl border-2 border-ink/40 focus:border-ink bg-paper">
+      </div>
+      <div>
+        <label for="pw" class="block font-semibold mb-2">Passwort</label>
+        <div class="relative">
+          <input id="pw" type="password" autocomplete="current-password" placeholder="••••••••" class="w-full h-12 px-4 pr-12 text-base rounded-xl border-2 border-ink/40 focus:border-ink bg-paper">
+          <button type="button" id="eye" aria-label="Passwort anzeigen" class="absolute right-1 top-1 h-10 w-10 grid place-items-center rounded-lg hover:bg-sun"><i class="fa-solid fa-eye"></i></button>
+        </div>
+      </div>
+      <button type="submit" class="on-dark inline-flex items-center justify-center gap-2 bg-ink text-sun font-bold rounded-2xl h-12 px-7 hover:bg-black transition disabled:opacity-40 disabled:cursor-not-allowed w-full">Weiter <i class="fa-solid fa-arrow-right"></i></button>
+      <p class="text-sm text-ink/70 text-center">Demo: Beliebige Eingaben funktionieren.</p>
+    </form>
+    <p class="text-center mt-6"><a href="impressum.html" class="font-semibold underline underline-offset-4">Impressum</a></p>
+  </div>
+</main>
+<script>
+  document.getElementById('login').addEventListener('submit', e => { e.preventDefault(); location.href = 'upload.html'; });
+  document.getElementById('eye').addEventListener('click', () => {
+    const p = document.getElementById('pw'); p.type = p.type === 'password' ? 'text' : 'password'; });
+</script>
+<footer class="bg-ink h-3"></footer>
+</body></html>

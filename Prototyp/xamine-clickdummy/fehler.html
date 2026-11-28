@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xamine – Fehler</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { sun:'#FFE01B', gold:'#FFC300', tang:'#F0903A', ink:'#2B2B2B', paper:'#FFFBEA' },
+    fontFamily: { display:['Oswald','Arial Narrow','sans-serif'], sans:['Inter','system-ui','sans-serif'] }
+  } } }
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js"></script>
+<style>
+  /* Farbverlauf wie im Xamine-Logo: Gelb -> Gold -> Orange */
+  .brand-grad { background: linear-gradient(90deg,#FFE81F 0%,#FFC300 55%,#F0903A 100%); }
+  :focus-visible { outline: 3px solid #2B2B2B; outline-offset: 3px; border-radius: 10px; }
+  .on-dark:focus-visible { outline-color: #FFE01B; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body class="min-h-screen flex flex-col bg-paper font-sans text-ink antialiased">
+<header class="brand-grad shadow-sm">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+    <a href="upload.html" class="flex items-center gap-3" aria-label="Xamine Startseite">
+      <img src="xamine.png" alt="Xamine Logo" class="h-12 w-12 rounded-xl ring-2 ring-ink/15 shadow">
+      <span class="font-display text-2xl font-bold tracking-wide">Xamine</span>
+    </a>
+    <div class="flex items-center gap-3">
+      <span class="hidden sm:flex items-center gap-2 bg-white/80 rounded-full pl-1 pr-4 py-1 font-semibold">
+        <span class="h-9 w-9 rounded-full bg-ink text-sun grid place-items-center text-sm font-bold">LH</span>Lena Huber
+      </span>
+      <a href="hilfe.html" class="on-dark flex items-center gap-2 bg-ink text-sun rounded-full px-5 h-11 font-bold hover:bg-black transition">
+        <i class="fa-solid fa-heart"></i> Hilfe
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="flex-1 max-w-2xl w-full mx-auto px-4 sm:px-6 py-14">
+  <section class="bg-white rounded-3xl border-2 border-ink shadow-[6px_6px_0_#2B2B2B] p-8 sm:p-10 text-center">
+    <span class="mx-auto mb-5 h-20 w-20 rounded-full bg-[#FFE1E1] border-2 border-[#9B1C1C] text-[#9B1C1C] grid place-items-center text-3xl"><i class="fa-solid fa-file-circle-exclamation"></i></span>
+    <h1 class="font-display font-bold text-4xl sm:text-5xl leading-none mb-3">Bitte kontrolliere dein Uploadfile</h1>
+    <p class="text-lg mb-6"><b>Q3_Report_final.pdf</b> konnte nicht verarbeitet werden.</p>
+    <div class="text-left bg-paper border-2 border-ink/15 rounded-2xl p-5 mb-8">
+      <h2 class="font-bold mb-3">Mögliche Ursachen:</h2>
+      <ul class="space-y-3">
+        <li class="flex gap-3"><i class="fa-solid fa-tag mt-1 text-tang"></i><span><b>Falscher Name:</b> Der Dateiname enthält keinen Plattformnamen (Facebook, Instagram, LinkedIn).</span></li>
+        <li class="flex gap-3"><i class="fa-solid fa-cloud-arrow-up mt-1 text-tang"></i><span><b>Fehler im Upload:</b> Die Datei ist unvollständig oder beschädigt.</span></li>
+        <li class="flex gap-3"><i class="fa-solid fa-gauge-high mt-1 text-tang"></i><span><b>Verarbeitungsgeschwindigkeit:</b> Die Verbindung war zu langsam. Bitte erneut versuchen.</span></li>
+      </ul>
+    </div>
+    <a href="upload.html#retry" class="on-dark inline-flex items-center justify-center gap-2 bg-ink text-sun font-bold rounded-2xl h-12 px-7 hover:bg-black transition disabled:opacity-40 disabled:cursor-not-allowed"><i class="fa-solid fa-rotate-left"></i> Zurück zum Upload</a>
+  </section>
+</main>
+<footer class="bg-ink text-white mt-auto">
+  <nav class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between text-sm font-semibold">
+    <a href="verarbeitung.html" class="on-dark flex items-center gap-2 hover:text-sun min-h-[44px]" ><i class="fa-solid fa-arrow-left"></i> Zurück</a>
+    <a href="impressum.html" class="on-dark hover:text-sun underline underline-offset-4 decoration-sun/60 min-h-[44px] flex items-center">Impressum</a>
+    <a href="index.html" class="on-dark flex items-center gap-2 hover:text-sun min-h-[44px]">Logout <i class="fa-solid fa-right-from-bracket"></i></a>
+  </nav>
+</footer>
+</body></html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xamine – Auswahl</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { sun:'#FFE01B', gold:'#FFC300', tang:'#F0903A', ink:'#2B2B2B', paper:'#FFFBEA' },
+    fontFamily: { display:['Oswald','Arial Narrow','sans-serif'], sans:['Inter','system-ui','sans-serif'] }
+  } } }
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js"></script>
+<style>
+  /* Farbverlauf wie im Xamine-Logo: Gelb -> Gold -> Orange */
+  .brand-grad { background: linear-gradient(90deg,#FFE81F 0%,#FFC300 55%,#F0903A 100%); }
+  :focus-visible { outline: 3px solid #2B2B2B; outline-offset: 3px; border-radius: 10px; }
+  .on-dark:focus-visible { outline-color: #FFE01B; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body class="min-h-screen flex flex-col bg-paper font-sans text-ink antialiased">
+<header class="brand-grad shadow-sm">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+    <a href="upload.html" class="flex items-center gap-3" aria-label="Xamine Startseite">
+      <img src="xamine.png" alt="Xamine Logo" class="h-12 w-12 rounded-xl ring-2 ring-ink/15 shadow">
+      <span class="font-display text-2xl font-bold tracking-wide">Xamine</span>
+    </a>
+    <div class="flex items-center gap-3">
+      <span class="hidden sm:flex items-center gap-2 bg-white/80 rounded-full pl-1 pr-4 py-1 font-semibold">
+        <span class="h-9 w-9 rounded-full bg-ink text-sun grid place-items-center text-sm font-bold">LH</span>Lena Huber
+      </span>
+      <a href="hilfe.html" class="on-dark flex items-center gap-2 bg-ink text-sun rounded-full px-5 h-11 font-bold hover:bg-black transition">
+        <i class="fa-solid fa-heart"></i> Hilfe
+      </a>
+    </div>
+  </div>
+</header>
+<nav aria-label="Fortschritt" class="max-w-3xl mx-auto w-full px-4 sm:px-6 pt-8">
+    <ol class="flex items-start"><li class="flex items-center flex-1 last:flex-none">
+        <span class="flex flex-col items-center gap-1">
+          <span class="h-8 w-8 rounded-full grid place-items-center text-sm font-bold bg-ink text-sun"><i class="fa-solid fa-check text-xs"></i></span>
+          <span class="text-xs text-ink hidden sm:block">Upload</span>
+        </span><span class="flex-1 h-1 rounded bg-ink mx-2"></span></li><li class="flex items-center flex-1 last:flex-none" aria-current="step">
+        <span class="flex flex-col items-center gap-1">
+          <span class="h-8 w-8 rounded-full grid place-items-center text-sm font-bold bg-sun text-ink ring-4 ring-ink">2</span>
+          <span class="text-xs text-ink font-bold hidden sm:block">Auswahl</span>
+        </span><span class="flex-1 h-1 rounded bg-ink/15 mx-2"></span></li><li class="flex items-center flex-1 last:flex-none">
+        <span class="flex flex-col items-center gap-1">
+          <span class="h-8 w-8 rounded-full grid place-items-center text-sm font-bold bg-white text-ink/60 border-2 border-ink/25">3</span>
+          <span class="text-xs text-ink/60 hidden sm:block">Verarbeitung</span>
+        </span><span class="flex-1 h-1 rounded bg-ink/15 mx-2"></span></li><li class="flex items-center flex-1 last:flex-none">
+        <span class="flex flex-col items-center gap-1">
+          <span class="h-8 w-8 rounded-full grid place-items-center text-sm font-bold bg-white text-ink/60 border-2 border-ink/25">4</span>
+          <span class="text-xs text-ink/60 hidden sm:block">Ergebnis</span>
+        </span><span class="flex-1 h-1 rounded bg-ink/15 mx-2"></span></li><li class="flex items-center flex-1 last:flex-none">
+        <span class="flex flex-col items-center gap-1">
+          <span class="h-8 w-8 rounded-full grid place-items-center text-sm font-bold bg-white text-ink/60 border-2 border-ink/25">5</span>
+          <span class="text-xs text-ink/60 hidden sm:block">Feedback</span>
+        </span></li></ol>
+  </nav>
+<main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-10">
+  <h1 class="font-display font-bold text-4xl sm:text-5xl leading-none mb-2">Was möchtest du analysieren?</h1>
+  <p class="text-lg text-ink/80 mb-8">Wähle Zeitraum, Department, Kanäle und KPIs.</p>
+  <div class="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)] gap-8">
+    <div class="space-y-8">
+      <fieldset>
+        <legend class="font-bold text-lg mb-3"><i class="fa-regular fa-calendar mr-2"></i>Zeitraum</legend>
+        <div class="flex flex-wrap gap-2"><button type="button" class="rng h-11 px-4 rounded-full border-2 border-ink font-semibold bg-white" data-r="Letzte 7 Tage">Letzte 7 Tage</button><button type="button" class="rng h-11 px-4 rounded-full border-2 border-ink font-semibold bg-white" data-r="Letzte 30 Tage">Letzte 30 Tage</button><button type="button" class="rng h-11 px-4 rounded-full border-2 border-ink font-semibold bg-ink text-sun" data-r="Quartal">Quartal</button><button type="button" class="rng h-11 px-4 rounded-full border-2 border-ink font-semibold bg-white" data-r="Individuell">Individuell</button></div>
+        <div id="custom" class="hidden mt-3 flex flex-wrap gap-3">
+          <label class="font-semibold">Von <input type="date" value="2026-07-01" class="ml-2 h-11 px-3 rounded-xl border-2 border-ink text-base"></label>
+          <label class="font-semibold">Bis <input type="date" value="2026-09-30" class="ml-2 h-11 px-3 rounded-xl border-2 border-ink text-base"></label>
+        </div>
+      </fieldset>
+      <div>
+        <label for="dep" class="block font-bold text-lg mb-3"><i class="fa-solid fa-building-columns mr-2"></i>Departments</label>
+        <select id="dep" class="w-full sm:w-80 h-12 px-4 rounded-xl border-2 border-ink bg-white text-base font-semibold">
+          <option>Alle Departments</option><option>Hochschulkommunikation</option><option>Studienberatung</option>
+          <option>Forschung &amp; Transfer</option><option>Internationales</option><option>Alumni</option>
+        </select>
+      </div>
+      <fieldset>
+        <legend class="font-bold text-lg mb-3"><i class="fa-solid fa-share-nodes mr-2"></i>Plattformen</legend>
+        <div class="grid sm:grid-cols-3 gap-3"><button type="button" class="plat flex items-center gap-3 border-2 border-ink rounded-xl px-4 h-14 font-semibold text-left transition aria-pressed:bg-ink aria-pressed:text-sun bg-white" aria-pressed="true" data-p="Facebook">
+          <i class="fa-brands fa-facebook-f w-5 text-lg"></i>Facebook<i class="fa-solid fa-check ml-auto chk"></i></button><button type="button" class="plat flex items-center gap-3 border-2 border-ink rounded-xl px-4 h-14 font-semibold text-left transition aria-pressed:bg-ink aria-pressed:text-sun bg-white" aria-pressed="true" data-p="Instagram">
+          <i class="fa-brands fa-instagram w-5 text-lg"></i>Instagram<i class="fa-solid fa-check ml-auto chk"></i></button><button type="button" class="plat flex items-center gap-3 border-2 border-ink rounded-xl px-4 h-14 font-semibold text-left transition aria-pressed:bg-ink aria-pressed:text-sun bg-white" aria-pressed="true" data-p="LinkedIn">
+          <i class="fa-brands fa-linkedin-in w-5 text-lg"></i>LinkedIn<i class="fa-solid fa-check ml-auto chk"></i></button></div>
+      </fieldset>
+      <fieldset>
+        <legend class="font-bold text-lg mb-3"><i class="fa-solid fa-chart-simple mr-2"></i>KPIs</legend>
+        <div class="grid sm:grid-cols-2 gap-3"><label class="flex items-center gap-3 bg-white border-2 border-ink rounded-xl px-4 h-14 cursor-pointer has-[:checked]:bg-sun font-semibold">
+          <input type="checkbox" name="kpi" value="Reichweite" class="kpi h-5 w-5 rounded-full accent-[#2B2B2B]" checked>
+          <i class="fa-solid fa-eye w-5"></i>Reichweite</label><label class="flex items-center gap-3 bg-white border-2 border-ink rounded-xl px-4 h-14 cursor-pointer has-[:checked]:bg-sun font-semibold">
+          <input type="checkbox" name="kpi" value="Engagement-Rate" class="kpi h-5 w-5 rounded-full accent-[#2B2B2B]" checked>
+          <i class="fa-solid fa-heart w-5"></i>Engagement-Rate</label><label class="flex items-center gap-3 bg-white border-2 border-ink rounded-xl px-4 h-14 cursor-pointer has-[:checked]:bg-sun font-semibold">
+          <input type="checkbox" name="kpi" value="Follower-Wachstum" class="kpi h-5 w-5 rounded-full accent-[#2B2B2B]" >
+          <i class="fa-solid fa-user-plus w-5"></i>Follower-Wachstum</label><label class="flex items-center gap-3 bg-white border-2 border-ink rounded-xl px-4 h-14 cursor-pointer has-[:checked]:bg-sun font-semibold">
+          <input type="checkbox" name="kpi" value="Link-Klicks" class="kpi h-5 w-5 rounded-full accent-[#2B2B2B]" >
+          <i class="fa-solid fa-arrow-pointer w-5"></i>Link-Klicks</label></div>
+      </fieldset>
+    </div>
+    <aside class="brand-grad border-2 border-ink rounded-3xl p-6 h-fit lg:sticky lg:top-6">
+      <h2 class="font-display font-bold text-3xl mb-4">Deine Analyse</h2>
+      <dl class="space-y-3 font-semibold">
+        <div><dt class="text-sm">Zeitraum</dt><dd id="s-r" class="text-lg">Quartal</dd></div>
+        <div><dt class="text-sm">Department</dt><dd id="s-d" class="text-lg">Alle Departments</dd></div>
+        <div><dt class="text-sm">Plattformen</dt><dd id="s-p" class="text-lg"></dd></div>
+        <div><dt class="text-sm">KPIs</dt><dd id="s-k" class="text-lg"></dd></div>
+      </dl>
+      <a id="next" href="verarbeitung.html" class="on-dark inline-flex items-center justify-center gap-2 bg-ink text-sun font-bold rounded-2xl h-12 px-7 hover:bg-black transition disabled:opacity-40 disabled:cursor-not-allowed w-full mt-6">Weiter <i class="fa-solid fa-arrow-right"></i></a>
+      <p id="hint" class="hidden mt-3 text-sm font-bold">Bitte mind. 1 Plattform und 1 KPI wählen.</p>
+    </aside>
+  </div>
+</main>
+<script>
+{
+  const next = document.getElementById('next');
+  const retry = location.hash === '#retry';
+  const code = { Facebook: 'fb', Instagram: 'ig', LinkedIn: 'li' };
+  const $ = id => document.getElementById(id);
+  function sum() {
+    const p = [...document.querySelectorAll('.plat[aria-pressed="true"]')].map(b => b.dataset.p);
+    const k = [...document.querySelectorAll('.kpi:checked')].map(c => c.value);
+    $('s-p').textContent = p.join(', ') || '–'; $('s-k').textContent = k.join(', ') || '–';
+    /* gewählte Plattformen an die nächsten Screens weitergeben, z. B. verarbeitung.html#ig-li */
+    next.href = 'verarbeitung.html#' + p.map(x => code[x]).join('-') + (retry ? '-retry' : '');
+    const ok = p.length && k.length;
+    next.classList.toggle('pointer-events-none', !ok); next.classList.toggle('opacity-40', !ok);
+    $('hint').classList.toggle('hidden', ok);
+  }
+  document.querySelectorAll('.plat').forEach(b => b.addEventListener('click', () => {
+    const on = b.getAttribute('aria-pressed') === 'true';
+    b.setAttribute('aria-pressed', String(!on)); b.querySelector('.chk').style.visibility = on ? 'hidden' : 'visible'; sum(); }));
+  document.querySelectorAll('.kpi').forEach(c => c.addEventListener('change', sum));
+  document.querySelectorAll('.rng').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.rng').forEach(x => { x.classList.remove('bg-ink','text-sun'); x.classList.add('bg-white'); });
+    b.classList.add('bg-ink','text-sun'); b.classList.remove('bg-white');
+    $('s-r').textContent = b.dataset.r; $('custom').classList.toggle('hidden', b.dataset.r !== 'Individuell'); }));
+  $('dep').addEventListener('change', e => $('s-d').textContent = e.target.value);
+  sum();
+}
+</script>
+<footer class="bg-ink text-white mt-auto">
+  <nav class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between text-sm font-semibold">
+    <a href="upload.html" class="on-dark flex items-center gap-2 hover:text-sun min-h-[44px]" ><i class="fa-solid fa-arrow-left"></i> Zurück</a>
+    <a href="impressum.html" class="on-dark hover:text-sun underline underline-offset-4 decoration-sun/60 min-h-[44px] flex items-center">Impressum</a>
+    <a href="index.html" class="on-dark flex items-center gap-2 hover:text-sun min-h-[44px]">Logout <i class="fa-solid fa-right-from-bracket"></i></a>
+  </nav>
+</footer>
+</body></html>
