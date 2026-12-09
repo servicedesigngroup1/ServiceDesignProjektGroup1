@@ -1,0 +1,66 @@
+Xamine — User prompt history
+
+Session history restarted at the user's request.
+Only user-authored prompts are recorded below, in order.
+
+--- Prompt 1 ---
+1. Update the file structure. Drop the nine page version and use the single-file version. Update readme
+2. Fix the bugs in prototype
+3. It's good so
+4. Update readme completely
+There is a file for prompts. Clean the file first and start new, save every prompts I give in this session. The first prompt must be this one
+
+--- Prompt 2 ---
+The real software should be in a new folder in the project.
+As a first feature focus on UI, based on prototype. 
+For the entire solution which tech stack do you prefer?
+
+--- Prompt 3 ---
+make it more simpler. It doesn't need a server
+
+--- Prompt 4 ---
+yes, start the implementation
+
+--- Prompt 5 ---
+In the sample data files folder there are sample input files for Instagram, Facebook and LinkedIn. Each file contains the name of platform in the filename. This is a criteria, files which doesn't contain the name of one of this platform in filename are rejected with error.
+
+Create parsers for each platforms. Use this data structure. Adjust the UI, so it works only with real data. The dataset in files can not stored. The purpose of this sample data shows structure and type of data
+
+--- Prompt 6 ---
+why is it not possible to download the bericht
+
+--- Prompt 7 ---
+As a next one I want to implement the report
+
+--- Prompt 8 ---
+I want that there are hints in report about any mesaured aspects. Comparison, average values etc. It can use AI. But sensitive data must stay local. Accumulated, non personal data can be used to comparison
+
+--- Prompt 9 ---
+an alternate checkbox would be okay if I want to get hints from AI in report too? What do you think
+
+--- Prompt 10 ---
+implement this one
+
+--- Prompt 11 ---
+In a seetings file must be the provider, the api key and the model. Default they are empty. If there are no values given then the checkbox is inactive (but info text showed next to the checkbox, that missing setting in settinggs file. This info text is written in German)
+
+--- Prompt 12 ---
+what are you trying to patch with server?
+
+--- Prompt 13 ---
+stop this server update - what is that
+
+--- Prompt 14 ---
+review code. Make improvements if it is needed
+
+--- Prompt 15 ---
+can you continue it?
+
+--- Prompt 16 ---
+continue this
+
+--- Prompt 17 ---
+Compare the result with the prototype. List the differences, missing features
+
+--- Prompt 18 ---
+the login page is needed, just like in prototype. But don't create databank for it now, keep it simple. Later it will be connected to an AD Group. For now implement it so far, that it's prepared for extensions in future. In this version it's okay if you prefill the login fields, and just accept any inputs. Create some hint texts about that this funcionality is not connected yet to databank, so it takes any inputs
